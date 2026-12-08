@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOVISH — Spatial Web Architecture &amp; Atelier</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "tertiary": "#ffffff",
+            "surface-dim": "#131317",
+            "surface-container": "#1f1f23",
+            "tertiary-container": "#dfe2ed",
+            "primary-fixed-dim": "#c9c6c0",
+            "on-error": "#690005",
+            "surface-variant": "#353439",
+            "surface-container-high": "#2a292e",
+            "surface-container-low": "#1b1b1f",
+            "primary-container": "#e5e2db",
+            "surface-container-highest": "#353439",
+            "secondary": "#d3fbff",
+            "surface-bright": "#39393d",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#7df4ff",
+            "error-container": "#93000a",
+            "outline": "#929189",
+            "background": "#131317",
+            "secondary-container": "#00eefc",
+            "outline-variant": "#474740",
+            "inverse-on-surface": "#303034",
+            "on-tertiary-container": "#60646d",
+            "surface-tint": "#c9c6c0",
+            "on-surface": "#e4e1e7",
+            "inverse-surface": "#e4e1e7",
+            "on-background": "#e4e1e7",
+            "on-tertiary-fixed-variant": "#42474f",
+            "primary-fixed": "#e5e2db",
+            "on-primary": "#31312c",
+            "on-tertiary": "#2c3138",
+            "on-secondary-fixed-variant": "#004f54",
+            "surface-container-lowest": "#0e0e12",
+            "secondary-fixed-dim": "#00dbe9",
+            "on-surface-variant": "#c8c7be",
+            "tertiary-fixed-dim": "#c2c6d1",
+            "on-primary-fixed": "#1c1c18",
+            "inverse-primary": "#5f5e59",
+            "on-secondary-container": "#00686f",
+            "on-secondary": "#00363a",
+            "primary": "#ffffff",
+            "on-primary-container": "#65645f",
+            "on-primary-fixed-variant": "#474742",
+            "on-tertiary-fixed": "#171c23",
+            "on-error-container": "#ffdad6",
+            "surface": "#131317",
+            "tertiary-fixed": "#dfe2ed",
+            "on-secondary-fixed": "#002022"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "margin-tablet": "2.5rem",
+            "space-2xl": "8rem",
+            "space-md": "1rem",
+            "margin-mobile": "1.25rem",
+            "space-xl": "4rem",
+            "gutter": "1.5rem",
+            "gutter-mobile": "1rem",
+            "margin": "4rem",
+            "space-lg": "2rem",
+            "space-sm": "0.5rem"
+          },
+          fontFamily: {
+            "headline-sm": ["Playfair Display", "Noto Sans Devanagari", "serif"],
+            "headline-lg-mobile": ["Playfair Display", "Noto Sans Devanagari", "serif"],
+            "display-hero-mobile": ["Playfair Display", "Noto Sans Devanagari", "serif"],
+            "body-md": ["Inter", "Noto Sans Devanagari", "sans-serif"],
+            "label-caps": ["Inter", "Noto Sans Devanagari", "sans-serif"],
+            "display-hero": ["Playfair Display", "Noto Sans Devanagari", "serif"],
+            "headline-lg": ["Playfair Display", "Noto Sans Devanagari", "serif"],
+            "label-mono": ["Inter", "Noto Sans Devanagari", "monospace"],
+            "body-lg": ["Inter", "Noto Sans Devanagari", "sans-serif"],
+            "body-sm": ["Inter", "Noto Sans Devanagari", "sans-serif"],
+            "headline-md": ["Playfair Display", "Noto Sans Devanagari", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+
+  <!-- Initial Preloader for Scroll Sequence -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-card">
+      <div class="loader-ring"></div>
+      <p class="loader-title">Preparing Sequence</p>
+      <p id="loader-status" class="loader-status">Loading frames 0 / 238</p>
+      <div class="loader-track">
+        <div id="loader-bar" class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Floating HUD (visible during scroll animation) -->
+  <header id="hud-top" class="hud-top">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">LOVISH · SEQUENCE</span>
+    </div>
+    <div class="hud-controls">
+      <span id="frame-counter" class="pill mono">FRAME 001 / 238</span>
+      <button id="fit-toggle" class="pill btn" type="button" title="Toggle Cover / Contain">
+        <span id="fit-label">Fill</span>
+      </button>
+      <button id="autoplay-btn" class="pill btn btn-accent" type="button">
+        <span id="autoplay-label">Auto-Play</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Persistent Floating Language Switcher -->
+  <aside aria-label="Language Selector" class="fixed top-20 right-4 sm:right-6 md:right-8 z-50 flex items-center p-1 rounded-full bg-surface-container-low/90 backdrop-blur-xl border border-secondary/20 shadow-[0_4px_24px_rgba(0,0,0,0.6)] font-label-mono text-[10px] tracking-wider uppercase select-none transition-all duration-300">
+    <button class="px-3 py-1.5 rounded-full font-medium transition-all duration-200 bg-primary text-on-primary shadow-sm" id="float-lang-en" onclick="setLanguage('en')" type="button">
+      EN
+    </button>
+    <button class="px-3 py-1.5 rounded-full font-medium transition-all duration-200 text-on-surface-variant hover:text-primary" id="float-lang-hinglish" onclick="setLanguage('hinglish')" type="button">
+      HINGLISH
+    </button>
+    <button class="px-3 py-1.5 rounded-full font-medium transition-all duration-200 text-on-surface-variant hover:text-primary" id="float-lang-hi" onclick="setLanguage('hi')" type="button">
+      हिंदी
+    </button>
+  </aside>
+
+  <!-- Floating Helper Assistant -->
+  <div class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end">
+    <div class="hidden mb-3 w-80 sm:w-88 rounded-2xl bg-surface-container-low/95 backdrop-blur-2xl border border-secondary/30 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.8)] transition-all duration-300 transform origin-bottom-right" id="helper-panel">
+      <div class="flex items-center justify-between pb-3 border-b border-surface-container-high mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-secondary-fixed animate-ping"></span>
+          <span class="font-headline-sm text-sm tracking-wider text-primary uppercase" data-i18n="helper_title">Atelier Assistant</span>
+        </div>
+        <button class="text-on-surface-variant hover:text-primary transition-colors p-1" onclick="toggleHelper()" type="button">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+      <p class="font-body-sm text-xs text-on-surface-variant mb-4 leading-relaxed" data-i18n="helper_desc">
+        Direct navigational shortcuts and instant inquiry channels with principal Lovish.
+      </p>
+      <div class="flex flex-col gap-2 font-label-mono text-xs">
+        <a class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface hover:text-secondary border border-outline-variant/30 transition-all duration-200" href="#creations" onclick="toggleHelper()">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-secondary">palette</span>
+            <span data-i18n="helper_action_portfolio">Explore Portfolio</span>
+          </span>
+          <span class="text-outline">→</span>
+        </a>
+        <a class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface hover:text-secondary border border-outline-variant/30 transition-all duration-200" href="#pricing" onclick="toggleHelper()">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-secondary">payments</span>
+            <span data-i18n="helper_action_pricing">View Pricing</span>
+          </span>
+          <span class="text-outline">→</span>
+        </a>
+        <a class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface hover:text-secondary border border-outline-variant/30 transition-all duration-200" href="#contact" onclick="toggleHelper()">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-secondary">alternate_email</span>
+            <span data-i18n="helper_action_contact">Contact Lovish</span>
+          </span>
+          <span class="text-outline">→</span>
+        </a>
+        <a class="flex items-center justify-between p-2.5 rounded-lg bg-secondary text-on-secondary-container font-medium hover:bg-primary hover:text-on-primary transition-all duration-200 mt-1" href="https://wa.me/919709002000?text=Hi%20Lovish,%20I'm%20interested%20in%20collaborating%20with%20you" rel="noopener noreferrer" target="_blank">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-base">chat</span>
+            <span data-i18n="helper_action_wa">WhatsApp Inquiry</span>
+          </span>
+          <span class="material-symbols-outlined text-sm">open_in_new</span>
+        </a>
+      </div>
+    </div>
+    <button aria-label="Open Assistant" class="group flex items-center gap-2 px-4 py-3 rounded-full bg-surface-container-lowest/90 backdrop-blur-xl border border-secondary/40 shadow-[0_4px_20px_rgba(0,238,252,0.2)] text-primary hover:text-secondary hover:border-secondary transition-all duration-300 active:scale-95" id="helper-btn" onclick="toggleHelper()" type="button">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary-fixed"></span>
+      </span>
+      <span class="font-label-caps text-[11px] tracking-[0.2em] font-semibold text-primary group-hover:text-secondary uppercase" data-i18n="helper_btn_text">HELPER</span>
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="w-full bg-surface">
+    <!-- ============================================================= -->
+    <!-- 00 — SCROLL ANIMATION SEQUENCE STAGE                          -->
+    <!-- ============================================================= -->
+    <section id="scroll-stage" class="scroll-stage" aria-label="Scroll-driven frame animation">
+      <div class="sticky-viewport">
+        <canvas id="sequence-canvas"></canvas>
+        <div class="vignette" aria-hidden="true"></div>
+
+        <div id="beat-intro" class="beat beat-bottom">
+          <div class="scroll-cue">
+            <span class="scroll-mouse" aria-hidden="true"><span class="scroll-wheel"></span></span>
+            <span>Scroll to animate</span>
+          </div>
+        </div>
+
+        <div id="beat-mid" class="beat beat-tag" aria-hidden="true">
+          <span class="chapter-badge">II · Beyond Horizons</span>
+        </div>
+
+        <div id="beat-end" class="beat beat-end">
+          <p class="end-caption">Sequence Complete · Keep Scrolling</p>
+          <div class="flex items-center gap-3">
+            <button id="replay-btn" class="pill btn btn-accent" type="button">
+              Back to Top ↑
+            </button>
+            <a href="#journey" class="pill btn" style="text-decoration:none;">
+              Explore Atelier ↓
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Scrubber & Progress HUD (fades out below scroll stage) -->
+    <div id="hud-bottom" class="hud-bottom">
+      <div class="scrubber-wrap">
+        <input
+          id="scrubber"
+          class="scrubber"
+          type="range"
+          min="0"
+          max="237"
+          value="0"
+          step="1"
+          aria-label="Scrub through animation frames"
+        />
+        <div class="scrubber-meta">
+          <span id="progress-pct" class="mono">0%</span>
+          <span id="preload-badge" class="preload-badge mono">Buffering…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- VISUAL JOURNEY STRIP + QUOTE BANNER (From Visual Mockup)      -->
+    <!-- ============================================================= -->
+    <section id="journey" class="relative w-full bg-surface-container-lowest border-t border-b border-surface-container overflow-hidden">
+      <div class="relative">
+        <div class="journey-strip">
+          <div class="journey-panel">
+            <img src="frames/ezgif-frame-001.jpg" alt="Classical bust and solar eclipse ring" loading="lazy" />
+          </div>
+          <div class="journey-panel">
+            <img src="frames/ezgif-frame-085.jpg" alt="Cosmic red moon and floating island" loading="lazy" />
+          </div>
+          <div class="journey-panel">
+            <img src="frames/ezgif-frame-120.jpg" alt="Futuristic spatial portal" loading="lazy" />
+          </div>
+          <div class="journey-panel">
+            <img src="frames/ezgif-frame-160.jpg" alt="Obsidian metallic lotus flower" loading="lazy" />
+          </div>
+          <div class="journey-panel">
+            <img src="assets/quote-mountain.jpg" alt="Silhouette on mountain peak" loading="lazy" />
+          </div>
+          <div class="journey-panel">
+            <img src="frames/ezgif-frame-238.jpg" alt="Macro prismatic eye iris" loading="lazy" />
+          </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-surface-container-lowest/60 pointer-events-none"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
+          <span class="font-label-mono text-xs tracking-[0.3em] uppercase text-amber-300/90 mb-2">238 FRAMES</span>
+          <h2 class="font-headline-lg text-3xl md:text-5xl text-primary tracking-wide uppercase font-semibold drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+            A VISUAL JOURNEY
+          </h2>
+          <p class="mt-2 font-headline-sm italic text-sm md:text-base text-on-surface-variant tracking-wider">
+            — Art is more than pictures. —
+          </p>
+        </div>
+      </div>
+
+      <!-- Dream it. Create it. Atmospheric Quote Banner -->
+      <div class="relative w-full h-[300px] md:h-[360px] overflow-hidden border-t border-surface-container">
+        <img src="assets/quote-mountain.jpg" alt="Silhouette standing on a mountain peak under golden sunbeams" class="w-full h-full object-cover object-center" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest/30 via-surface-container-lowest/65 to-surface-container-lowest/95 pointer-events-none"></div>
+        <div class="relative z-10 h-full max-w-6xl mx-auto px-margin-mobile md:px-margin-tablet flex flex-col justify-center items-end text-right">
+          <blockquote class="font-headline-lg text-3xl md:text-5xl text-primary italic font-normal tracking-tight drop-shadow-lg">
+            “Dream it. <span class="text-amber-400">Create it.</span>”
+          </blockquote>
+          <p class="mt-3 font-headline-sm italic text-sm md:text-base text-on-surface-variant tracking-widest">
+            Art is a new way to see.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex flex-col w-full text-on-surface bg-surface selection:bg-secondary-container selection:text-on-secondary-container">
+      <!-- ============================================================= -->
+      <!-- 02 — THE MIND (#mind): Chrome & Obsidian Dual Exhibition -->
+      <!-- ============================================================= -->
+      <section class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-2xl bg-surface border-b border-surface-container" id="mind">
+        <div class="w-full mb-space-xl overflow-hidden">
+          <p class="font-label-caps text-label-caps text-secondary uppercase tracking-[0.25em] mb-space-xs" data-i18n="mind_thesis">Exhibition Thesis // 01</p>
+          <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary uppercase tracking-tight leading-tight" data-i18n="mind_headline">
+            ART HAS NO LIMITS.<br />IMAGINATION IS INFINITE.
+          </h2>
+          <div class="mt-space-md w-full flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+            <p class="font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-2xl" data-i18n="mind_desc">
+              Bridging the physical tension of brutalist materials with weightless interactive web surfaces. Here, hyper-dense volcanic obsidian anchors fluid mercury petals caught mid-crystallization.
+            </p>
+            <span class="font-label-mono text-label-mono text-outline shrink-0 tracking-widest" data-i18n="mind_specimen_tag">[ SPECIMEN: ATELIER-013 &amp; ATELIER-014 ]</span>
+          </div>
+        </div>
+
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+          <!-- Primary Sculpture Plinth 1: Metallic Flower -->
+          <div class="lg:col-span-7 bg-surface-container-low p-space-md group flex flex-col shadow-xl border border-surface-container">
+            <div class="relative w-full aspect-[4/3] bg-surface-container-lowest overflow-hidden">
+              <img alt="Hyperrealistic sculptural flower made from polished reflective silver metal, delicate metallic petals with fluid mercury edges" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]" src="assets/specimen-flower.jpg" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent pointer-events-none"></div>
+              <div class="absolute top-4 left-4 bg-surface/90 backdrop-blur-md px-3 py-1 text-on-surface font-label-mono text-[11px] tracking-wider uppercase border border-outline-variant/30" data-i18n="mind_img1_badge">
+                SPECIMEN 01 // METALLURGIC ROSE
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-primary font-label-mono text-xs">
+                <span class="tracking-widest" data-i18n="mind_img1_fig">FIG. 18 — LIQUID CHROME BOTANICAL</span>
+                <span class="text-secondary font-medium" data-i18n="mind_img1_refl">99.4% SPECULAR REFLECTIVITY</span>
+              </div>
+            </div>
+            <div class="mt-space-md grid grid-cols-2 sm:grid-cols-4 gap-space-sm pt-space-xs font-label-mono text-label-mono text-on-surface-variant">
+              <div>
+                <span class="block text-outline uppercase text-[10px]" data-i18n="mind_stat_medium">Medium</span>
+                <span class="text-on-surface" data-i18n="mind_stat_medium_val">Liquid Sim &amp; Platinum</span>
+              </div>
+              <div>
+                <span class="block text-outline uppercase text-[10px]" data-i18n="mind_stat_basis">Substrate</span>
+                <span class="text-on-surface" data-i18n="mind_stat_basis_val">Obsidian Vitreous</span>
+              </div>
+              <div>
+                <span class="block text-outline uppercase text-[10px]" data-i18n="mind_stat_index">Index</span>
+                <span class="text-on-surface">AT-FL-2025.18</span>
+              </div>
+              <div>
+                <span class="block text-outline uppercase text-[10px]" data-i18n="mind_stat_inquiry">Direct Access</span>
+                <a class="text-secondary hover:text-secondary-fixed transition-colors" data-i18n="mind_stat_inquiry_val" href="https://wa.me/919709002000?text=Inquiry%20regarding%20Metallurgic%20Rose%20Specimen" rel="noopener noreferrer" target="_blank">Direct Inquire →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Column: Abstract Liquid Chrome + Curatorial Note -->
+          <div class="lg:col-span-5 flex flex-col gap-space-lg">
+            <div class="bg-surface-container-low p-space-md group flex flex-col shadow-xl border border-surface-container">
+              <div class="relative w-full aspect-[16/10] bg-surface-container-lowest overflow-hidden">
+                <img alt="Photorealistic abstract liquid chrome sculpture, highly polished reflective silver metal" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]" src="assets/specimen-chrome.jpg" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute top-3 left-3 bg-surface/90 backdrop-blur-md px-2.5 py-0.5 text-on-surface font-label-mono text-[10px] tracking-wider uppercase border border-outline-variant/30" data-i18n="mind_img2_badge">
+                  SPECIMEN 02 // CHROME FLOW
+                </div>
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-primary font-label-mono text-[11px]">
+                  <span data-i18n="mind_img2_fig">FIG. 16 — VISCOUS TORSION</span>
+                  <span class="text-secondary">0.002 Ra (Mirror Grade)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-low p-space-lg flex flex-col gap-space-md border border-surface-container">
+              <div class="flex items-center justify-between font-label-caps text-label-caps text-on-surface-variant tracking-widest uppercase">
+                <span data-i18n="mind_card_tag">Materiality Analysis</span>
+                <span class="text-secondary">01 // GEOLOGIC HYBRID</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-primary" data-i18n="mind_card_title">Obsidian &amp; Chrome Fluidity</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant" data-i18n="mind_card_desc">
+                A radical synthesis between ancient organic solidification and synthetic liquid metallurgy. The black obsidian foundation absorbs light unconditionally, while the molten chrome petals freeze ripples at ambient equilibrium.
+              </p>
+              <div class="p-space-sm bg-surface-container font-label-mono text-label-mono text-on-surface-variant space-y-1.5 border border-surface-container-high text-xs">
+                <div class="flex justify-between items-center">
+                  <span data-i18n="mind_metric_visc">VOLUMETRIC VISCOSITY:</span>
+                  <span class="text-primary font-medium">84.2 mPa·s</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span data-i18n="mind_metric_topo">BASE TOPOLOGY:</span>
+                  <span class="text-primary font-medium">Voronoi Cleave</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-high p-space-md flex flex-col justify-between border-l-2 border-secondary">
+              <blockquote class="font-headline-sm text-headline-sm text-primary italic font-light leading-snug" data-i18n="mind_quote">
+                “Form does not merely follow function; in the digital realm, form precedes materiality entirely.”
+              </blockquote>
+              <div class="mt-space-sm flex items-center justify-between">
+                <span class="font-label-caps text-label-caps text-secondary tracking-widest uppercase">— LOVISH</span>
+                <span class="font-label-mono text-[10px] text-outline" data-i18n="mind_quote_sub">ATELIER DIRECTIVE 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- 03 — THE EXPERIMENT (#experiment): Zero-Gravity Dispersion -->
+      <!-- ============================================================= -->
+      <section class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-2xl bg-surface-container-lowest border-b border-surface-container" id="experiment">
+        <div class="w-full flex flex-col md:flex-row md:items-end justify-between gap-space-lg mb-space-xl">
+          <div class="max-w-3xl">
+            <p class="font-label-caps text-label-caps text-secondary uppercase tracking-[0.25em] mb-space-xs" data-i18n="exp_tag">Zero-Gravity Dispersion // 02</p>
+            <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary tracking-tight" data-i18n="exp_title">
+              CREATE WHAT YOU FEEL.
+            </h2>
+            <p class="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant" data-i18n="exp_desc">
+              In the absence of kinetic drag, matter untethers from functionality. Prismatic crystal blocks, chilled air inclusions, and polished planetary spheres hover suspended in silent atmospheric inertia.
+            </p>
+          </div>
+          <div class="font-label-mono text-label-mono text-on-surface-variant shrink-0 md:text-right">
+            <span class="block text-primary" data-i18n="exp_field_tag">FIELD EXPERIMENT NO. 08</span>
+            <span class="text-outline">SPECULAR ARC: 99.84%</span>
+          </div>
+        </div>
+
+        <div class="w-full bg-surface-container-low p-space-md shadow-2xl group border border-surface-container">
+          <div class="relative w-full aspect-[16/10] md:aspect-[21/9] bg-surface-container-lowest overflow-hidden">
+            <img alt="Surreal floating cosmic island and spatial portal in zero gravity" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.01]" src="frames/ezgif-frame-120.jpg" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest/80 via-transparent to-surface-container-lowest/40 pointer-events-none"></div>
+            <div class="absolute top-6 left-6 max-w-sm hidden sm:block bg-surface/85 backdrop-blur-md p-space-md border border-outline-variant/40">
+              <span class="font-label-caps text-label-caps text-secondary tracking-widest uppercase block mb-1" data-i18n="exp_inertial_title">Inertial Equilibrium</span>
+              <p class="font-label-mono text-label-mono text-on-surface-variant text-xs leading-relaxed" data-i18n="exp_inertial_desc">
+                Suspended geometry does not float to escape earth; it floats to declare autonomy. Volumetric light shafts refract at 1.544 through crystalline facets.
+              </p>
+            </div>
+            <div class="absolute bottom-6 right-6 bg-surface/90 backdrop-blur-md px-4 py-2 font-label-mono text-xs text-primary flex items-center gap-3 border border-outline-variant/40">
+              <span class="w-2 h-2 bg-secondary animate-ping"></span>
+              <span data-i18n="exp_status_tag">SPATIAL STATUS: STATIC HOLD (ZERO-G)</span>
+            </div>
+          </div>
+
+          <div class="mt-space-md grid grid-cols-2 md:grid-cols-4 gap-gutter font-label-mono text-label-mono">
+            <div class="p-space-sm bg-surface-container border border-surface-container-high">
+              <span class="text-outline block text-[10px] uppercase" data-i18n="exp_tele_refr">Refraction Index</span>
+              <span class="text-primary font-medium text-sm">η = 1.544 (Quartz)</span>
+            </div>
+            <div class="p-space-sm bg-surface-container border border-surface-container-high">
+              <span class="text-outline block text-[10px] uppercase" data-i18n="exp_tele_dyn">Orb Dynamics</span>
+              <span class="text-primary font-medium text-sm">3× Orbit Spheres</span>
+            </div>
+            <div class="p-space-sm bg-surface-container border border-surface-container-high">
+              <span class="text-outline block text-[10px] uppercase" data-i18n="exp_tele_temp">Ambient Temp</span>
+              <span class="text-primary font-medium text-sm">-18°C Crystalline</span>
+            </div>
+            <div class="p-space-sm bg-surface-container border border-surface-container-high flex items-center justify-between">
+              <div>
+                <span class="text-outline block text-[10px] uppercase" data-i18n="exp_tele_status">Telemetry</span>
+                <span class="text-secondary font-medium text-sm">NOMINAL</span>
+              </div>
+              <span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-space-xl grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          <div class="bg-surface-container-low p-space-lg flex flex-col justify-between border border-surface-container">
+            <div>
+              <span class="font-label-mono text-label-mono text-secondary tracking-widest uppercase" data-i18n="exp_study1_tag">Study 01 // Structural Cleave</span>
+              <h4 class="mt-space-xs font-headline-sm text-headline-sm text-primary" data-i18n="exp_study1_title">Internal Fracture</h4>
+              <p class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant" data-i18n="exp_study1_desc">
+                Mapping internal micro-fractures in ultra-pure acrylic blocks to test multi-directional caustics under cinematic spotlight arrays.
+              </p>
+            </div>
+            <div class="mt-space-md font-label-mono text-label-mono text-outline uppercase">[ ARCHIVED 2024.11 ]</div>
+          </div>
+          <div class="bg-surface-container-low p-space-lg flex flex-col justify-between border border-surface-container">
+            <div>
+              <span class="font-label-mono text-label-mono text-secondary tracking-widest uppercase" data-i18n="exp_study2_tag">Study 02 // Viscous Chrome</span>
+              <h4 class="mt-space-xs font-headline-sm text-headline-sm text-primary" data-i18n="exp_study2_title">Surface Tension</h4>
+              <p class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant" data-i18n="exp_study2_desc">
+                Calculations of meniscus curvature when high-purity mercury meets fractured quartz stone in absolute vacuum chambers.
+              </p>
+            </div>
+            <div class="mt-space-md font-label-mono text-label-mono text-outline uppercase">[ ACTIVE RESEARCH ]</div>
+          </div>
+          <div class="bg-surface-container-low p-space-lg flex flex-col justify-between border border-surface-container">
+            <div>
+              <span class="font-label-mono text-label-mono text-secondary tracking-widest uppercase" data-i18n="exp_study3_tag">Study 03 // Spatial Suspension</span>
+              <h4 class="mt-space-xs font-headline-sm text-headline-sm text-primary" data-i18n="exp_study3_title">Plinth Dispersion</h4>
+              <p class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant" data-i18n="exp_study3_desc">
+                Removing the floor plane to explore continuous 360-degree exhibition spaces unconstrained by gravitational horizon markers.
+              </p>
+            </div>
+            <div class="mt-space-md font-label-mono text-label-mono text-outline uppercase">[ SPECIMEN MATRIX ]</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- 04 — THE CREATIONS (#creations): Curated Architecture & Frameworks -->
+      <!-- ============================================================= -->
+      <section class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-2xl bg-surface border-b border-surface-container" id="creations">
+        <div class="w-full mb-space-xl">
+          <div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-xs">
+            <span class="font-label-caps text-label-caps text-secondary uppercase tracking-[0.25em]" data-i18n="creations_tag">Atelier Catalog // 03</span>
+            <span class="font-label-mono text-label-mono text-outline">REF: LV-CREATIONS-2025</span>
+          </div>
+          <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary uppercase tracking-tight" data-i18n="creations_title">
+            Curated Archive / Selected Works.
+          </h2>
+          <div class="mt-space-sm max-w-3xl flex items-start gap-space-sm bg-surface-container-low p-space-md border border-surface-container">
+            <span class="material-symbols-outlined text-secondary shrink-0 text-lg mt-0.5">verified_user</span>
+            <p class="font-label-mono text-label-mono text-on-surface-variant leading-relaxed" data-i18n="creations_nda">
+              <strong class="text-primary font-medium">CLIENT DISCRETION GOVERNANCE:</strong> Commercial digital environments and bespoke enterprise systems are deployed under strict client non-disclosure protocols. Live code inspection and staging mirrors are unlocked exclusively for authenticated patrons upon verification.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-space-lg mb-space-xl">
+          <div class="w-full bg-surface-container-low p-space-lg shadow-xl border border-surface-container">
+            <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-space-md mb-space-md">
+              <div>
+                <span class="inline-block px-2.5 py-1 bg-surface-container-high text-secondary font-label-mono text-[10px] tracking-widest uppercase mb-space-xs" data-i18n="proj1_badge">
+                  Project 01 // Commercial Deployment
+                </span>
+                <h3 class="font-headline-sm text-headline-sm text-primary" data-i18n="proj1_title">Haute Parfumerie Monolith</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-2xl" data-i18n="proj1_desc">
+                  A bespoke three-dimensional sensory digital flagship combining real-time WebGL glass shaders, dispersion caustics, and sub-second catalogue lookup.
+                </p>
+              </div>
+              <div class="flex items-center shrink-0">
+                <a class="px-space-md py-space-sm bg-primary text-on-primary font-label-caps text-label-caps uppercase tracking-widest hover:bg-secondary-container hover:text-on-secondary-container transition-colors" data-i18n="creations_key_btn" href="https://wa.me/919709002000?text=Requesting%20Key%20Access%20for%20Haute%20Parfumerie%20Monolith" rel="noopener noreferrer" target="_blank">
+                  Request Key Access
+                </a>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter font-label-mono text-label-mono">
+              <div class="p-space-sm bg-surface-container border border-surface-container-high">
+                <span class="text-outline uppercase text-[10px] block mb-1">Architecture</span>
+                <p class="text-on-surface">WebGL Shaders &amp; GLSL</p>
+                <span class="text-secondary text-xs mt-1 block">Real-time Caustics</span>
+              </div>
+              <div class="p-space-sm bg-surface-container border border-surface-container-high">
+                <span class="text-outline uppercase text-[10px] block mb-1">Performance</span>
+                <p class="text-on-surface">60fps Stable GPU Render</p>
+                <span class="text-on-surface-variant text-xs mt-1 block">0.4ms Buffer Budget</span>
+              </div>
+              <div class="p-space-sm bg-surface-container border border-surface-container-high">
+                <span class="text-outline uppercase text-[10px] block mb-1">Verification</span>
+                <p class="text-primary font-medium">Principal Certified</p>
+                <span class="text-secondary text-xs mt-1 block">NDA Protected</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full bg-surface-container-low p-space-lg shadow-xl border border-surface-container">
+            <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-space-md mb-space-md">
+              <div>
+                <span class="inline-block px-2.5 py-1 bg-surface-container-high text-secondary font-label-mono text-[10px] tracking-widest uppercase mb-space-xs" data-i18n="proj2_badge">
+                  Project 02 // Engineering Core
+                </span>
+                <h3 class="font-headline-sm text-headline-sm text-primary" data-i18n="proj2_title">Zero-Latency Scrubber Engine</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-2xl" data-i18n="proj2_desc">
+                  A high-frequency 300-frame image sequence controller caching progressive high-density frames for butter-smooth 120Hz scroll choreographies without video decoding lag.
+                </p>
+              </div>
+              <div class="flex items-center shrink-0">
+                <a class="px-space-md py-space-sm bg-surface-container-high text-primary hover:text-secondary border border-outline-variant font-label-caps text-label-caps uppercase tracking-widest hover:border-secondary transition-colors" data-i18n="proj2_btn" href="https://wa.me/919709002000?text=Inquiry%20regarding%20Scrubber%20Engine%20Implementation" rel="noopener noreferrer" target="_blank">
+                  Inspect Specimen
+                </a>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter font-label-mono text-label-mono">
+              <div class="p-space-sm bg-surface-container border border-surface-container-high">
+                <span class="text-outline uppercase text-[10px] block mb-1">Temporal Pipeline</span>
+                <p class="text-on-surface">238 JPG Sequence Matrix</p>
+                <span class="text-secondary text-xs mt-1 block">Zero Codec Stutter</span>
+              </div>
+              <div class="p-space-sm bg-surface-container border border-surface-container-high">
+                <span class="text-outline uppercase text-[10px] block mb-1">Canvas Render</span>
+                <p class="text-on-surface">Pre-cached ArrayBuffer</p>
+                <span class="text-on-surface-variant text-xs mt-1 block">Dynamic Preload Engine</span>
+              </div>
+              <div class="p-space-sm bg-surface-container border border-surface-container-high">
+                <span class="text-outline uppercase text-[10px] block mb-1">Deployment</span>
+                <p class="text-primary font-medium">Production Tested</p>
+                <span class="text-secondary text-xs mt-1 block">Ultra-Smooth Scrub</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full bg-surface-container-low p-space-lg shadow-xl border border-surface-container">
+            <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-space-md mb-space-md">
+              <div>
+                <span class="inline-block px-2.5 py-1 bg-surface-container-high text-secondary font-label-mono text-[10px] tracking-widest uppercase mb-space-xs" data-i18n="proj3_badge">
+                  Project 03 // Three.js Spatial Curation
+                </span>
+                <h3 class="font-headline-sm text-headline-sm text-primary" data-i18n="proj3_title">Neoclassical Spatial Matrix</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-2xl" data-i18n="proj3_desc">
+                  Curated three-dimensional gallery architecture combining compressed mesh topology with physically-based lighting and interactive orbit camera physics.
+                </p>
+              </div>
+              <div class="flex items-center shrink-0">
+                <a class="px-space-md py-space-sm bg-surface-container-high text-primary hover:text-secondary border border-outline-variant font-label-caps text-label-caps uppercase tracking-widest hover:border-secondary transition-colors" data-i18n="proj3_btn" href="https://wa.me/919709002000?text=Inquiry%20regarding%20Neoclassical%20Spatial%20Matrix" rel="noopener noreferrer" target="_blank">
+                  Access Spatial Demo
+                </a>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter font-label-mono text-label-mono">
+              <div class="p-space-sm bg-surface-container border border-surface-container-high">
+                <span class="text-outline uppercase text-[10px] block mb-1">Scene Engine</span>
+                <p class="text-on-surface">Three.js + WebAudio</p>
+                <span class="text-secondary text-xs mt-1 block">Low Draw Calls</span>
+              </div>
+              <div class="p-space-sm bg-surface-container border border-surface-container-high">
+                <span class="text-outline uppercase text-[10px] block mb-1">Lighting Physics</span>
+                <p class="text-on-surface">Physically Based (PBR)</p>
+                <span class="text-on-surface-variant text-xs mt-1 block">HDRI Studio Radiance</span>
+              </div>
+              <div class="p-space-sm bg-surface-container border border-surface-container-high">
+                <span class="text-outline uppercase text-[10px] block mb-1">Delivery</span>
+                <p class="text-primary font-medium">Turnkey Spatial Web</p>
+                <span class="text-secondary text-xs mt-1 block">Interactive Atelier</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full bg-surface-container-lowest p-space-lg border border-surface-container">
+          <div class="flex items-center justify-between mb-space-md">
+            <span class="font-label-caps text-label-caps text-primary tracking-widest uppercase" data-i18n="lab_registry_title">Experimental Lab Prototype Registry</span>
+            <span class="font-label-mono text-label-mono text-outline">PUBLIC REPO</span>
+          </div>
+          <div class="divide-y divide-surface-container font-label-mono text-xs">
+            <div class="py-space-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-xs">
+              <div class="flex items-center gap-space-md">
+                <span class="text-outline">LAB.01</span>
+                <span class="font-body-md text-primary font-medium" data-i18n="lab1_name">Kinetic Serif / Rigid Body Physics</span>
+              </div>
+              <div class="flex items-center gap-space-md text-on-surface-variant">
+                <span>Matter.js / Canvas</span>
+                <span class="text-secondary">[ ACTIVE RUNTIME ]</span>
+              </div>
+            </div>
+            <div class="py-space-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-xs">
+              <div class="flex items-center gap-space-md">
+                <span class="text-outline">LAB.02</span>
+                <span class="font-body-md text-primary font-medium" data-i18n="lab2_name">Spatial Bézier Infinite Navigation Matrix</span>
+              </div>
+              <div class="flex items-center gap-space-md text-on-surface-variant">
+                <span>GSAP / Inertia Scroller</span>
+                <span class="text-secondary">[ COMPILED ]</span>
+              </div>
+            </div>
+            <div class="py-space-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-xs">
+              <div class="flex items-center gap-space-md">
+                <span class="text-outline">LAB.03</span>
+                <span class="font-body-md text-primary font-medium" data-i18n="lab3_name">Procedural Monochrome Dispersion Caustics</span>
+              </div>
+              <div class="flex items-center gap-space-md text-on-surface-variant">
+                <span>Custom GLSL Fragment</span>
+                <span class="text-secondary">[ BENCHMARK ]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- 05 — ABOUT / MY APPROACH (#about): Minimalist Philosophy -->
+      <!-- ============================================================= -->
+      <section class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-2xl bg-surface-container-lowest border-b border-surface-container flex flex-col items-center justify-center text-center" id="about">
+        <div class="w-full max-w-4xl mx-auto py-space-xl flex flex-col items-center">
+          <span class="font-label-caps text-label-caps text-secondary uppercase tracking-[0.3em] mb-space-sm" data-i18n="about_tag">Creative Philosophy // 05</span>
+          <h2 class="font-headline-sm text-xs md:text-sm font-label-mono text-outline uppercase tracking-widest mb-space-md" data-i18n="about_title">ABOUT LOVISH / MY APPROACH</h2>
+          <div class="w-12 h-0.5 bg-secondary mb-space-lg"></div>
+          <p class="font-headline-lg text-headline-sm md:text-headline-md lg:text-headline-lg text-primary font-normal leading-relaxed italic max-w-3xl" data-i18n="about_statement">
+            “Crafting digital physicalities that refuse to be ignored. Bridging brutalist architectural permanence with fluid spatial web interactions.”
+          </p>
+          <div class="mt-space-xl flex flex-wrap items-center justify-center gap-space-lg text-on-surface-variant font-label-mono text-xs uppercase tracking-widest">
+            <span class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              <span data-i18n="about_pillar1">Brutalist Permanence</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              <span data-i18n="about_pillar2">Fluid Mechanics</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              <span data-i18n="about_pillar3">Zero Compromise</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- 06 — PRICING (#pricing): Editorial 3-Tier Atelier Presentation -->
+      <!-- ============================================================= -->
+      <section class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-2xl bg-surface border-b border-surface-container" id="pricing">
+        <div class="w-full mb-space-xl text-center flex flex-col items-center">
+          <span class="font-label-caps text-label-caps text-secondary uppercase tracking-[0.3em] mb-space-xs" data-i18n="pricing_tag">INVESTMENT MATRIX // PRICING</span>
+          <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary uppercase tracking-tight" data-i18n="pricing_title">
+            Tailored Atelier Engagements.
+          </h2>
+          <p class="mt-space-xs font-body-md text-on-surface-variant max-w-2xl" data-i18n="pricing_desc">
+            Direct collaboration with principal designer Lovish. High-impact craftsmanship engineered for brands demanding visual prestige.
+          </p>
+          <div class="mt-space-sm px-4 py-2 bg-surface-container-low border border-outline-variant/40 rounded-full">
+            <p class="font-label-mono text-xs text-outline tracking-wide" data-i18n="pricing_terms">
+              * Note: Free website changes are subject to agreed project scope and do not include entirely new feature builds.
+            </p>
+          </div>
+        </div>
+
+        <div class="w-full grid grid-cols-1 lg:grid-cols-3 gap-gutter items-stretch">
+          <!-- Tier 1: STARTER -->
+          <div class="bg-surface-container-low p-space-lg flex flex-col justify-between border border-surface-container hover:border-outline transition-all duration-300 shadow-xl rounded-xl">
+            <div>
+              <div class="w-full aspect-square max-h-48 mb-space-md rounded-lg overflow-hidden bg-black border border-surface-container-high">
+                <img src="assets/pricing-starter.jpg" alt="Dark chrome torus sculpture for Starter package" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div class="flex items-center justify-between font-label-caps text-label-caps text-secondary uppercase tracking-widest mb-space-sm">
+                <span data-i18n="tier1_badge">PACKAGE 01</span>
+                <span class="text-outline">STARTER</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-primary mb-space-xs" data-i18n="tier1_title">STARTER</h3>
+              <div class="my-space-md pb-space-md border-b border-surface-container font-label-mono">
+                <span class="text-3xl font-semibold text-primary tracking-tight" data-i18n="tier1_price">₹4,999</span>
+                <span class="block text-outline text-[11px] uppercase tracking-wider mt-1" data-i18n="tier1_price_sub">Essential Web Foundation</span>
+              </div>
+              <ul class="space-y-3 font-body-sm text-on-surface-variant text-sm mb-space-lg">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-base shrink-0 mt-0.5">check_circle</span>
+                  <span data-i18n="tier1_inc1">Professional website design</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-base shrink-0 mt-0.5">check_circle</span>
+                  <span data-i18n="tier1_inc2">Responsive mobile layout</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-base shrink-0 mt-0.5">check_circle</span>
+                  <span data-i18n="tier1_inc3">Essential website sections</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-base shrink-0 mt-0.5">check_circle</span>
+                  <span data-i18n="tier1_inc4">Basic customization</span>
+                </li>
+                <li class="flex items-start gap-2.5 pt-2 border-t border-surface-container-high">
+                  <span class="material-symbols-outlined text-secondary text-base shrink-0 mt-0.5">verified</span>
+                  <span class="text-secondary font-medium" data-i18n="tier1_inc5">Free website changes for the first 15 days after handover</span>
+                </li>
+              </ul>
+            </div>
+            <a class="w-full inline-flex items-center justify-center gap-2 px-space-md py-3.5 bg-surface-container-high text-primary hover:bg-surface-container-highest border border-outline-variant font-label-caps text-label-caps uppercase tracking-widest transition-colors rounded-lg" data-i18n="tier1_cta" href="https://wa.me/919709002000?text=Hi%20Lovish,%20I'm%20interested%20in%20the%20Starter%20Package%20(₹4,999)" rel="noopener noreferrer" target="_blank">
+              Inquire Starter →
+            </a>
+          </div>
+
+          <!-- Tier 2: OUR SPECIAL -->
+          <div class="bg-surface-container-low p-space-lg flex flex-col justify-between border-2 border-amber-400/80 shadow-[0_0_45px_rgba(245,185,99,0.18)] relative rounded-xl transform lg:-translate-y-2">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-amber-400 text-black font-label-caps text-[11px] tracking-[0.2em] uppercase font-bold rounded-full shadow-[0_0_15px_rgba(245,185,99,0.6)] flex items-center gap-1.5" data-i18n="tier2_featured">
+              <span class="w-1.5 h-1.5 rounded-full bg-black animate-pulse"></span>
+              MOST POPULAR
+            </div>
+            <div>
+              <div class="w-full aspect-square max-h-48 mb-space-md rounded-lg overflow-hidden bg-black border border-amber-400/40">
+                <img src="assets/pricing-special.jpg" alt="Glowing golden cosmic orb for Our Special package" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div class="flex items-center justify-between font-label-caps text-label-caps text-amber-300 uppercase tracking-widest mb-space-sm mt-1">
+                <span data-i18n="tier2_badge">PACKAGE 02</span>
+                <span class="text-amber-400 font-semibold">RECOMMENDED</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-primary mb-space-xs" data-i18n="tier2_title">OUR SPECIAL</h3>
+              <div class="my-space-md pb-space-md border-b border-surface-container font-label-mono">
+                <span class="text-3xl sm:text-4xl font-bold text-amber-400 tracking-tight" data-i18n="tier2_price">₹9,999</span>
+                <span class="block text-amber-200/80 text-[11px] uppercase tracking-wider mt-1" data-i18n="tier2_price_sub">Atelier Standard Experience</span>
+              </div>
+              <ul class="space-y-3 font-body-sm text-on-surface-variant text-sm mb-space-lg">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-amber-400 text-base shrink-0 mt-0.5">check_circle</span>
+                  <span class="text-on-surface" data-i18n="tier2_inc1">Premium website design</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-amber-400 text-base shrink-0 mt-0.5">check_circle</span>
+                  <span class="text-on-surface" data-i18n="tier2_inc2">Advanced visual experience</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-amber-400 text-base shrink-0 mt-0.5">check_circle</span>
+                  <span class="text-on-surface" data-i18n="tier2_inc3">Responsive mobile and desktop layouts</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-amber-400 text-base shrink-0 mt-0.5">check_circle</span>
+                  <span class="text-on-surface" data-i18n="tier2_inc4">Enhanced interactions and animations</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-amber-400 text-base shrink-0 mt-0.5">check_circle</span>
+                  <span class="text-on-surface" data-i18n="tier2_inc5">More customization &amp; bespoke layouts</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-amber-400 text-base shrink-0 mt-0.5">star</span>
+                  <span class="text-primary font-medium" data-i18n="tier2_inc6">101% dedicated creative effort</span>
+                </li>
+                <li class="flex items-start gap-2.5 pt-2 border-t border-surface-container-high">
+                  <span class="material-symbols-outlined text-amber-300 text-base shrink-0 mt-0.5">verified</span>
+                  <span class="text-amber-300 font-semibold" data-i18n="tier2_inc7">Free website changes for the first 31 days after handover</span>
+                </li>
+              </ul>
+            </div>
+            <a class="w-full inline-flex items-center justify-center gap-2 px-space-md py-3.5 bg-amber-400 text-black hover:bg-primary hover:text-on-primary font-label-caps text-label-caps uppercase tracking-widest transition-all duration-200 font-semibold rounded-lg shadow-lg" data-i18n="tier2_cta" href="https://wa.me/919709002000?text=Hi%20Lovish,%20I%20want%20to%20book%20the%20Our%20Special%20Package%20(₹9,999)" rel="noopener noreferrer" target="_blank">
+              Inquire Our Special →
+            </a>
+          </div>
+
+          <!-- Tier 3: PREMIUM -->
+          <div class="bg-surface-container-low p-space-lg flex flex-col justify-between border border-surface-container hover:border-outline transition-all duration-300 shadow-xl rounded-xl">
+            <div>
+              <div class="w-full aspect-square max-h-48 mb-space-md rounded-lg overflow-hidden bg-black border border-surface-container-high">
+                <img src="assets/pricing-premium.jpg" alt="Brushed dark titanium ring sculpture for Premium package" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div class="flex items-center justify-between font-label-caps text-label-caps text-secondary uppercase tracking-widest mb-space-sm">
+                <span data-i18n="tier3_badge">PACKAGE 03</span>
+                <span class="text-outline">FLAGSHIP</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-primary mb-space-xs" data-i18n="tier3_title">PREMIUM</h3>
+              <div class="my-space-md pb-space-md border-b border-surface-container font-label-mono">
+                <span class="text-3xl font-semibold text-primary tracking-tight" data-i18n="tier3_price">₹14,999</span>
+                <span class="block text-outline text-[11px] uppercase tracking-wider mt-1" data-i18n="tier3_price_sub">Complete Bespoke Immersion</span>
+              </div>
+              <ul class="space-y-3 font-body-sm text-on-surface-variant text-sm mb-space-lg">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-base shrink-0 mt-0.5">check_circle</span>
+                  <span data-i18n="tier3_inc1">Highly customized website experience</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-base shrink-0 mt-0.5">check_circle</span>
+                  <span data-i18n="tier3_inc2">Advanced interactive design &amp; motion</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-base shrink-0 mt-0.5">check_circle</span>
+                  <span data-i18n="tier3_inc3">Premium visual storytelling &amp; typography</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-base shrink-0 mt-0.5">check_circle</span>
+                  <span data-i18n="tier3_inc4">Detailed responsive optimization across all viewports</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-base shrink-0 mt-0.5">star</span>
+                  <span class="text-primary font-medium" data-i18n="tier3_inc5">101% dedicated effort</span>
+                </li>
+                <li class="flex items-start gap-2.5 pt-2 border-t border-surface-container-high bg-surface-container/60 p-2 rounded">
+                  <span class="material-symbols-outlined text-secondary text-base shrink-0 mt-0.5">verified_user</span>
+                  <span class="text-primary font-semibold" data-i18n="tier3_inc6">3 Months of free website changes &amp; support after handover</span>
+                </li>
+              </ul>
+            </div>
+            <a class="w-full inline-flex items-center justify-center gap-2 px-space-md py-3.5 bg-surface-container-high text-primary hover:bg-surface-container-highest border border-outline-variant font-label-caps text-label-caps uppercase tracking-widest transition-colors rounded-lg" data-i18n="tier3_cta" href="https://wa.me/919709002000?text=Hi%20Lovish,%20I'm%20inquiring%20about%20the%20Premium%20Package%20(₹14,999)" rel="noopener noreferrer" target="_blank">
+              Inquire Premium →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- 07 — CONTACT (#contact): Final Section Before Footer -->
+      <!-- ============================================================= -->
+      <section class="relative w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-2xl bg-surface-container-lowest overflow-hidden" id="contact">
+        <div class="w-full max-w-4xl mx-auto text-center mb-space-xl flex flex-col items-center relative z-10">
+          <span class="font-headline-lg text-headline-lg md:text-[5.5rem] italic font-normal tracking-wide text-primary select-none hover:text-secondary transition-colors duration-500 block">
+            LOVISH
+          </span>
+          <div class="w-16 h-0.5 bg-secondary my-space-md"></div>
+          <h2 class="font-headline-md text-headline-sm md:text-headline-md text-primary font-normal uppercase tracking-tight max-w-3xl leading-snug" data-i18n="contact_headline">
+            LET'S CREATE SOMETHING EXTRAORDINARY.
+          </h2>
+          <p class="mt-space-xs font-body-md text-on-surface-variant max-w-2xl mx-auto" data-i18n="contact_manifesto">
+            Turning conceptual ideas into memorable digital experiences with brutalist architectural permanence and weightless fluid motion.
+          </p>
+          <div class="mt-space-md inline-flex items-center gap-2 px-4 py-2 bg-surface-container border border-surface-container-high font-label-mono text-xs text-on-surface uppercase tracking-wider rounded-full">
+            <span class="w-2 h-2 rounded-full bg-secondary-fixed animate-ping"></span>
+            <span data-i18n="contact_status_badge">Currently accepting select creative collaborations worldwide</span>
+          </div>
+        </div>
+
+        <div class="w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter mb-space-xl relative z-10">
+          <div class="bg-surface-container-low p-space-lg flex flex-col justify-between shadow-xl border border-secondary/40 rounded-xl relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-full blur-2xl pointer-events-none"></div>
+            <div>
+              <div class="flex items-center justify-between font-label-caps text-label-caps text-secondary uppercase tracking-widest mb-space-sm">
+                <span class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">chat</span>
+                  <span data-i18n="card1_label">Instant Wire</span>
+                </span>
+                <span class="text-secondary font-medium">DIRECT</span>
+              </div>
+              <span class="font-label-mono text-xs text-outline uppercase block mb-1" data-i18n="card1_caption">WhatsApp Direct</span>
+              <h3 class="font-headline-sm text-xl text-primary font-medium tracking-tight mb-2">+91 9709002000</h3>
+              <p class="font-body-sm text-xs text-on-surface-variant leading-relaxed" data-i18n="card1_desc">
+                Fastest channel for project quotes, scope discussions, and creative sync.
+              </p>
+            </div>
+            <div class="mt-space-lg">
+              <a class="w-full inline-flex items-center justify-center gap-2 px-space-md py-3 bg-secondary text-on-secondary-container font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all duration-200 font-semibold rounded-lg" data-i18n="card1_btn" href="https://wa.me/919709002000" rel="noopener noreferrer" target="_blank">
+                <span class="material-symbols-outlined text-base">chat</span>
+                WhatsApp Lovish
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low p-space-lg flex flex-col justify-between shadow-xl border border-surface-container hover:border-outline transition-all duration-300 rounded-xl">
+            <div>
+              <div class="flex items-center justify-between font-label-caps text-label-caps text-secondary uppercase tracking-widest mb-space-sm">
+                <span class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">call</span>
+                  <span data-i18n="card2_label">Voice Line</span>
+                </span>
+                <span class="text-outline">CELLULAR</span>
+              </div>
+              <span class="font-label-mono text-xs text-outline uppercase block mb-1" data-i18n="card2_caption">Contact Number</span>
+              <h3 class="font-headline-sm text-xl text-primary font-medium tracking-tight mb-2">+91 9709002000</h3>
+              <p class="font-body-sm text-xs text-on-surface-variant leading-relaxed" data-i18n="card2_desc">
+                Available for scheduled client consultations and high-priority alignments.
+              </p>
+            </div>
+            <div class="mt-space-lg">
+              <a class="w-full inline-flex items-center justify-center gap-2 px-space-md py-3 bg-surface-container-high text-primary hover:bg-surface-container-highest border border-outline-variant font-label-caps text-label-caps uppercase tracking-widest transition-colors rounded-lg" data-i18n="card2_btn" href="tel:+919709002000">
+                <span class="material-symbols-outlined text-base">phone_enabled</span>
+                Call +91 9709002000
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low p-space-lg flex flex-col justify-between shadow-xl border border-surface-container hover:border-outline transition-all duration-300 rounded-xl">
+            <div>
+              <div class="flex items-center justify-between font-label-caps text-label-caps text-secondary uppercase tracking-widest mb-space-sm">
+                <span class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">photo_camera</span>
+                  <span data-i18n="card3_label">Visual Archive</span>
+                </span>
+                <span class="text-outline">STUDIO</span>
+              </div>
+              <span class="font-label-mono text-xs text-outline uppercase block mb-1" data-i18n="card3_caption">Instagram Profile</span>
+              <h3 class="font-headline-sm text-xl text-primary font-medium tracking-tight mb-2">@lavii_s02</h3>
+              <p class="font-body-sm text-xs text-on-surface-variant leading-relaxed" data-i18n="card3_desc">
+                Behind-the-scenes spatial renders, topology explorations, and work in progress.
+              </p>
+            </div>
+            <div class="mt-space-lg">
+              <a class="w-full inline-flex items-center justify-center gap-2 px-space-md py-3 bg-surface-container-high text-primary hover:text-secondary hover:bg-surface-container-highest border border-outline-variant font-label-caps text-label-caps uppercase tracking-widest transition-colors rounded-lg" data-i18n="card3_btn" href="https://www.instagram.com/lavii_s02/" rel="noopener noreferrer" target="_blank">
+                <span class="material-symbols-outlined text-base">open_in_new</span>
+                View Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full text-center pt-space-xl border-t border-surface-container relative z-10">
+          <p class="font-label-mono text-label-mono text-outline uppercase tracking-widest" data-i18n="footer_stamp">
+            LOVISH ARCHITECTURAL WEB ATELIER • PRINCIPAL: LOVISH • DIRECT LINE: +91 9709002000 • EST. 2025
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================================================================= -->
+  <!-- FOOTER -->
+  <!-- ================================================================= -->
+  <footer class="w-full bg-surface-container-lowest py-space-xl border-t border-surface-container">
+    <div class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
+      <div class="flex flex-col gap-space-xs">
+        <span class="font-headline-sm text-headline-sm text-primary uppercase tracking-widest">LOVISH</span>
+        <p class="font-label-mono text-label-mono text-on-surface-variant" data-i18n="footer_rights">
+          © 2025 LOVISH. Continuous Atelier Portfolio. All rights reserved.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-space-lg font-label-caps text-label-caps uppercase text-on-surface-variant">
+        <a class="hover:text-primary transition-colors duration-300" data-i18n="footer_phone" href="tel:+919709002000">Phone: +91 9709002000</a>
+        <a class="text-secondary hover:text-secondary-container transition-colors duration-300" data-i18n="footer_wa" href="https://wa.me/919709002000" rel="noopener noreferrer" target="_blank">WhatsApp</a>
+        <a class="hover:text-primary transition-colors duration-300" href="https://www.instagram.com/lavii_s02/" rel="noopener noreferrer" target="_blank">Instagram: @lavii_s02</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Sequence Controller -->
+  <script src="app.js"></script>
+
+  <!-- Multi-Language & Helper Assistant Scripts -->
+  <script>
+    const translations = {
+      en: {
+        helper_title: "Atelier Assistant",
+        helper_desc: "Direct navigational shortcuts and instant inquiry channels with principal Lovish.",
+        helper_action_portfolio: "Explore Portfolio",
+        helper_action_pricing: "View Pricing",
+        helper_action_contact: "Contact Lovish",
+        helper_action_wa: "WhatsApp Inquiry",
+        helper_btn_text: "HELPER",
+
+        mind_thesis: "Exhibition Thesis // 01",
+        mind_headline: "ART HAS NO LIMITS.<br/>IMAGINATION IS INFINITE.",
+        mind_desc: "Bridging the physical tension of brutalist materials with weightless interactive web surfaces. Here, hyper-dense volcanic obsidian anchors fluid mercury petals caught mid-crystallization.",
+        mind_specimen_tag: "[ SPECIMEN: ATELIER-013 & ATELIER-014 ]",
+        mind_img1_badge: "SPECIMEN 01 // METALLURGIC ROSE",
+        mind_img1_fig: "FIG. 18 — LIQUID CHROME BOTANICAL",
+        mind_img1_refl: "99.4% SPECULAR REFLECTIVITY",
+        mind_stat_medium: "Medium",
+        mind_stat_medium_val: "Liquid Sim & Platinum",
+        mind_stat_basis: "Substrate",
+        mind_stat_basis_val: "Obsidian Vitreous",
+        mind_stat_index: "Index",
+        mind_stat_inquiry: "Direct Access",
+        mind_stat_inquiry_val: "Direct Inquire →",
+        mind_img2_badge: "SPECIMEN 02 // CHROME FLOW",
+        mind_img2_fig: "FIG. 16 — VISCOUS TORSION",
+        mind_card_tag: "Materiality Analysis",
+        mind_card_title: "Obsidian & Chrome Fluidity",
+        mind_card_desc: "A radical synthesis between ancient organic solidification and synthetic liquid metallurgy. The black obsidian foundation absorbs light unconditionally, while the molten chrome petals freeze ripples at ambient equilibrium.",
+        mind_metric_visc: "VOLUMETRIC VISCOSITY:",
+        mind_metric_topo: "BASE TOPOLOGY:",
+        mind_quote: "“Form does not merely follow function; in the digital realm, form precedes materiality entirely.”",
+        mind_quote_sub: "ATELIER DIRECTIVE 2025",
+
+        exp_tag: "Zero-Gravity Dispersion // 02",
+        exp_title: "CREATE WHAT YOU FEEL.",
+        exp_desc: "In the absence of kinetic drag, matter untethers from functionality. Prismatic crystal blocks, chilled air inclusions, and polished planetary spheres hover suspended in silent atmospheric inertia.",
+        exp_field_tag: "FIELD EXPERIMENT NO. 08",
+        exp_inertial_title: "Inertial Equilibrium",
+        exp_inertial_desc: "Suspended geometry does not float to escape earth; it floats to declare autonomy. Volumetric light shafts refract at 1.544 through crystalline facets.",
+        exp_status_tag: "SPATIAL STATUS: STATIC HOLD (ZERO-G)",
+        exp_tele_refr: "Refraction Index",
+        exp_tele_dyn: "Orb Dynamics",
+        exp_tele_temp: "Ambient Temp",
+        exp_tele_status: "Telemetry",
+        exp_study1_tag: "Study 01 // Structural Cleave",
+        exp_study1_title: "Internal Fracture",
+        exp_study1_desc: "Mapping internal micro-fractures in ultra-pure acrylic blocks to test multi-directional caustics under cinematic spotlight arrays.",
+        exp_study2_tag: "Study 02 // Viscous Chrome",
+        exp_study2_title: "Surface Tension",
+        exp_study2_desc: "Calculations of meniscus curvature when high-purity mercury meets fractured quartz stone in absolute vacuum chambers.",
+        exp_study3_tag: "Study 03 // Spatial Suspension",
+        exp_study3_title: "Plinth Dispersion",
+        exp_study3_desc: "Removing the floor plane to explore continuous 360-degree exhibition spaces unconstrained by gravitational horizon markers.",
+
+        creations_tag: "Atelier Catalog // 03",
+        creations_title: "Curated Archive / Selected Works.",
+        creations_nda: "<strong class=\"text-primary font-medium\">CLIENT DISCRETION GOVERNANCE:</strong> Commercial digital environments and bespoke enterprise systems are deployed under strict client non-disclosure protocols. Live code inspection and staging mirrors are unlocked exclusively for authenticated patrons upon verification.",
+        proj1_badge: "Project 01 // Commercial Deployment",
+        proj1_title: "Haute Parfumerie Monolith",
+        proj1_desc: "A bespoke three-dimensional sensory digital flagship combining real-time WebGL glass shaders, dispersion caustics, and sub-second catalogue lookup.",
+        creations_key_btn: "Request Key Access",
+        proj2_badge: "Project 02 // Engineering Core",
+        proj2_title: "Zero-Latency Scrubber Engine",
+        proj2_desc: "A high-frequency 300-frame image sequence controller caching progressive high-density frames for butter-smooth 120Hz scroll choreographies without video decoding lag.",
+        proj2_btn: "Inspect Specimen",
+        proj3_badge: "Project 03 // Three.js Spatial Curation",
+        proj3_title: "Neoclassical Spatial Matrix",
+        proj3_desc: "Curated three-dimensional gallery architecture combining compressed mesh topology with physically-based lighting and interactive orbit camera physics.",
+        proj3_btn: "Access Spatial Demo",
+        lab_registry_title: "Experimental Lab Prototype Registry",
+        lab1_name: "Kinetic Serif / Rigid Body Physics",
+        lab2_name: "Spatial Bézier Infinite Navigation Matrix",
+        lab3_name: "Procedural Monochrome Dispersion Caustics",
+
+        about_tag: "Creative Philosophy // 05",
+        about_title: "ABOUT LOVISH / MY APPROACH",
+        about_statement: "“Crafting digital physicalities that refuse to be ignored. Bridging brutalist architectural permanence with fluid spatial web interactions.”",
+        about_pillar1: "Brutalist Permanence",
+        about_pillar2: "Fluid Mechanics",
+        about_pillar3: "Zero Compromise",
+
+        pricing_tag: "INVESTMENT MATRIX // PRICING",
+        pricing_title: "Tailored Atelier Engagements.",
+        pricing_desc: "Direct collaboration with principal designer Lovish. High-impact craftsmanship engineered for brands demanding visual prestige.",
+        pricing_terms: "* Note: Free website changes are subject to agreed project scope and do not include entirely new feature builds.",
+
+        tier1_badge: "PACKAGE 01",
+        tier1_title: "STARTER",
+        tier1_price: "₹4,999",
+        tier1_price_sub: "Essential Web Foundation",
+        tier1_inc1: "Professional website design",
+        tier1_inc2: "Responsive mobile layout",
+        tier1_inc3: "Essential website sections",
+        tier1_inc4: "Basic customization",
+        tier1_inc5: "Free website changes for the first 15 days after handover",
+        tier1_cta: "Inquire Starter →",
+
+        tier2_featured: "MOST POPULAR",
+        tier2_badge: "PACKAGE 02",
+        tier2_title: "OUR SPECIAL",
+        tier2_price: "₹9,999",
+        tier2_price_sub: "Atelier Standard Experience",
+        tier2_inc1: "Premium website design",
+        tier2_inc2: "Advanced visual experience",
+        tier2_inc3: "Responsive mobile and desktop layouts",
+        tier2_inc4: "Enhanced interactions and animations",
+        tier2_inc5: "More customization & bespoke layouts",
+        tier2_inc6: "101% dedicated creative effort",
+        tier2_inc7: "Free website changes for the first 31 days after handover",
+        tier2_cta: "Inquire Our Special →",
+
+        tier3_badge: "PACKAGE 03",
+        tier3_title: "PREMIUM",
+        tier3_price: "₹14,999",
+        tier3_price_sub: "Complete Bespoke Immersion",
+        tier3_inc1: "Highly customized website experience",
+        tier3_inc2: "Advanced interactive design & motion",
+        tier3_inc3: "Premium visual storytelling & typography",
+        tier3_inc4: "Detailed responsive optimization across all viewports",
+        tier3_inc5: "101% dedicated effort",
+        tier3_inc6: "3 Months of free website changes & support after handover",
+        tier3_cta: "Inquire Premium →",
+
+        contact_headline: "LET'S CREATE SOMETHING EXTRAORDINARY.",
+        contact_manifesto: "Turning conceptual ideas into memorable digital experiences with brutalist architectural permanence and weightless fluid motion.",
+        contact_status_badge: "Currently accepting select creative collaborations worldwide",
+        card1_label: "Instant Wire",
+        card1_caption: "WhatsApp Direct",
+        card1_desc: "Fastest channel for project quotes, scope discussions, and creative sync.",
+        card1_btn: "WhatsApp Lovish",
+        card2_label: "Voice Line",
+        card2_caption: "Contact Number",
+        card2_desc: "Available for scheduled client consultations and high-priority alignments.",
+        card2_btn: "Call +91 9709002000",
+        card3_label: "Visual Archive",
+        card3_caption: "Instagram Profile",
+        card3_desc: "Behind-the-scenes spatial renders, topology explorations, and work in progress.",
+        card3_btn: "View Instagram",
+        footer_stamp: "LOVISH ARCHITECTURAL WEB ATELIER • PRINCIPAL: LOVISH • DIRECT LINE: +91 9709002000 • EST. 2025",
+        footer_rights: "© 2025 LOVISH. Continuous Atelier Portfolio. All rights reserved.",
+        footer_phone: "Phone: +91 9709002000",
+        footer_wa: "WhatsApp"
+      },
+
+      hinglish: {
+        helper_title: "Atelier Assistant",
+        helper_desc: "Lovish ke saath direct quick actions aur instant inquiry channels.",
+        helper_action_portfolio: "Portfolio Dekhein",
+        helper_action_pricing: "Pricing Check Karein",
+        helper_action_contact: "Lovish Se Baat Karein",
+        helper_action_wa: "WhatsApp Par Message Karein",
+        helper_btn_text: "HELPER",
+
+        mind_thesis: "Exhibition Thesis // 01",
+        mind_headline: "ART KI KOI LIMIT NAHI.<br/>IMAGINATION INFINITE HAI.",
+        mind_desc: "Brutalist stone texture aur weightless dynamic web surfaces ka perfect balance. Raw volcanic obsidian par molten mercury ki flowing sculptural reality.",
+        mind_specimen_tag: "[ SPECIMEN: ATELIER-013 & ATELIER-014 ]",
+        mind_img1_badge: "SPECIMEN 01 // METALLURGIC ROSE",
+        mind_img1_fig: "FIG. 18 — LIQUID CHROME BOTANICAL",
+        mind_img1_refl: "99.4% SPECULAR REFLECTIVITY",
+        mind_stat_medium: "Medium",
+        mind_stat_medium_val: "Liquid Sim & Platinum",
+        mind_stat_basis: "Substrate",
+        mind_stat_basis_val: "Obsidian Vitreous",
+        mind_stat_index: "Index",
+        mind_stat_inquiry: "Direct Access",
+        mind_stat_inquiry_val: "Baat Karein →",
+        mind_img2_badge: "SPECIMEN 02 // CHROME FLOW",
+        mind_img2_fig: "FIG. 16 — VISCOUS TORSION",
+        mind_card_tag: "Materiality Analysis",
+        mind_card_title: "Obsidian Aur Chrome Fluidity",
+        mind_card_desc: "Solid raw basalt aur liquid chrome ka dynamic fusion. Deep black stone light absorb karta hai jabki chrome petals ambient temperature par perfectly freeze hote hain.",
+        mind_metric_visc: "VOLUMETRIC VISCOSITY:",
+        mind_metric_topo: "BASE TOPOLOGY:",
+        mind_quote: "“Design sirf function follow nahi karta; digital space mein form materiality se pehle lead karta hai.”",
+        mind_quote_sub: "ATELIER DIRECTIVE 2025",
+
+        exp_tag: "Zero-Gravity Dispersion // 02",
+        exp_title: "CREATE WHAT YOU FEEL.",
+        exp_desc: "Zero-gravity environment mein har material khulkar breathe karta hai. Frosted translucent glass blocks aur floating chrome spheres hawa mein perfectly suspended.",
+        exp_field_tag: "FIELD EXPERIMENT NO. 08",
+        exp_inertial_title: "Inertial Equilibrium",
+        exp_inertial_desc: "Floating objects gravity se bhaagne ke liye nahi, apni creative autonomy declare karne ke liye suspend hue hain. Refraction 1.544 quartz precision par locked hai.",
+        exp_status_tag: "SPATIAL STATUS: STATIC HOLD (ZERO-G)",
+        exp_tele_refr: "Refraction Index",
+        exp_tele_dyn: "Orb Dynamics",
+        exp_tele_temp: "Ambient Temp",
+        exp_tele_status: "Telemetry",
+        exp_study1_tag: "Study 01 // Structural Cleave",
+        exp_study1_title: "Internal Fracture",
+        exp_study1_desc: "Pure acrylic blocks mein micro-fractures map karke directional spotlight caustics measure karna.",
+        exp_study2_tag: "Study 02 // Viscous Chrome",
+        exp_study2_title: "Surface Tension",
+        exp_study2_desc: "Absolute vacuum chamber mein high-purity mercury aur quartz stone ka curvature calculation.",
+        exp_study3_tag: "Study 03 // Spatial Suspension",
+        exp_study3_title: "Plinth Dispersion",
+        exp_study3_desc: "Traditional flat floor plane hata kar complete 360-degree floating exhibition space explore karna.",
+
+        creations_tag: "Atelier Catalog // 03",
+        creations_title: "Curated Archive / Selected Works.",
+        creations_nda: "<strong class=\"text-primary font-medium\">CLIENT PRIVACY PROTOCOL:</strong> Commercial digital web systems aur bespoke enterprise projects strict NDA ke under ship hote hain. Private client inspection authenticated patrons ke verification ke baad directly live hota hai.",
+        proj1_badge: "Project 01 // Commercial Deployment",
+        proj1_title: "Haute Parfumerie Monolith",
+        proj1_desc: "Bespoke 3D sensory digital flagship jismein real-time WebGL glass shaders, dispersion caustics aur fast catalogue engine integrated hai.",
+        creations_key_btn: "Access Key Request Karein",
+        proj2_badge: "Project 02 // Engineering Core",
+        proj2_title: "Zero-Latency Scrubber Engine",
+        proj2_desc: "High-frequency 300-frame image sequence engine jo buttery-smooth 120Hz scroll experience deta hai bina kisi video lag ke.",
+        proj2_btn: "Specimen Check Karein",
+        proj3_badge: "Project 03 // Three.js Spatial Curation",
+        proj3_title: "Neoclassical Spatial Matrix",
+        proj3_desc: "Curated 3D web gallery jismein optimized mesh structure, realistic light simulation aur interactive camera controls hain.",
+        proj3_btn: "Spatial Demo Dekhein",
+        lab_registry_title: "Experimental Lab Prototype Registry",
+        lab1_name: "Kinetic Serif / Rigid Body Physics",
+        lab2_name: "Spatial Bézier Infinite Navigation Matrix",
+        lab3_name: "Procedural Monochrome Dispersion Caustics",
+
+        about_tag: "Creative Philosophy // 05",
+        about_title: "LOVISH KE BAARE MEIN / MY APPROACH",
+        about_statement: "“Aise digital experiences design karna jo ignore na ho sakein. Brutalist architectural solid feel ko fluid spatial web interaction se jodna.”",
+        about_pillar1: "Brutalist Permanence",
+        about_pillar2: "Fluid Mechanics",
+        about_pillar3: "Zero Compromise",
+
+        pricing_tag: "INVESTMENT MATRIX // PRICING",
+        pricing_title: "Tailored Atelier Engagements.",
+        pricing_desc: "Lovish ke saath direct collaboration. Brands ke liye bespoke digital solutions jo real impact generate karte hain.",
+        pricing_terms: "* Note: Free website changes agreed project scope ke andar honge aur naye feature addition isme shamil nahi hain.",
+
+        tier1_badge: "PACKAGE 01",
+        tier1_title: "STARTER",
+        tier1_price: "₹4,999",
+        tier1_price_sub: "Essential Web Foundation",
+        tier1_inc1: "Professional website design",
+        tier1_inc2: "Responsive mobile layout",
+        tier1_inc3: "Essential website sections",
+        tier1_inc4: "Basic customization",
+        tier1_inc5: "Handover ke baad pehle 15 din tak free website changes",
+        tier1_cta: "Inquire Starter →",
+
+        tier2_featured: "MOST POPULAR",
+        tier2_badge: "PACKAGE 02",
+        tier2_title: "OUR SPECIAL",
+        tier2_price: "₹9,999",
+        tier2_price_sub: "Atelier Standard Experience",
+        tier2_inc1: "Premium website design",
+        tier2_inc2: "Advanced visual experience",
+        tier2_inc3: "Responsive mobile aur desktop layouts",
+        tier2_inc4: "Enhanced interactions aur animations",
+        tier2_inc5: "Zyada customization & bespoke structure",
+        tier2_inc6: "101% dedicated creative effort",
+        tier2_inc7: "Handover ke baad pehle 31 din tak free website changes",
+        tier2_cta: "Inquire Our Special →",
+
+        tier3_badge: "PACKAGE 03",
+        tier3_title: "PREMIUM",
+        tier3_price: "₹14,999",
+        tier3_price_sub: "Complete Bespoke Immersion",
+        tier3_inc1: "Highly customized website experience",
+        tier3_inc2: "Advanced interactive design & motion",
+        tier3_inc3: "Premium visual storytelling & modern typography",
+        tier3_inc4: "Har screen size par detailed responsive optimization",
+        tier3_inc5: "101% dedicated effort",
+        tier3_inc6: "Handover ke baad 3 Months tak free changes aur full support",
+        tier3_cta: "Inquire Premium →",
+
+        contact_headline: "LET'S CREATE SOMETHING EXTRAORDINARY.",
+        contact_manifesto: "Aapke ideas ko visual excellence aur modern web experience mein convert karna bina kisi compromise ke.",
+        contact_status_badge: "Worldwide select commissions aur design collaborations ke liye available",
+        card1_label: "Instant Wire",
+        card1_caption: "WhatsApp Direct",
+        card1_desc: "Direct discussion, quote lene aur quick consultation ke liye best channel.",
+        card1_btn: "WhatsApp Karein",
+        card2_label: "Voice Line",
+        card2_caption: "Contact Number",
+        card2_desc: "Scheduled calls aur urgent queries ke liye direct call karein.",
+        card2_btn: "Call Karein: +91 9709002000",
+        card3_label: "Visual Archive",
+        card3_caption: "Instagram Profile",
+        card3_desc: "Daily render tests, behind-the-scenes designs aur visual process.",
+        card3_btn: "Instagram Dekhein",
+        footer_stamp: "LOVISH ARCHITECTURAL WEB ATELIER • PRINCIPAL: LOVISH • DIRECT LINE: +91 9709002000 • EST. 2025",
+        footer_rights: "© 2025 LOVISH. Continuous Atelier Portfolio. All rights reserved.",
+        footer_phone: "Phone: +91 9709002000",
+        footer_wa: "WhatsApp"
+      },
+
+      hi: {
+        helper_title: "एटेलियर सहायक",
+        helper_desc: "लविश के साथ त्वरित नेविगेशन और सीधी बातचीत के साधन।",
+        helper_action_portfolio: "पोर्टफोलियो देखें",
+        helper_action_pricing: "मूल्य सूची देखें",
+        helper_action_contact: "लविश से संपर्क करें",
+        helper_action_wa: "व्हाट्सएप पूछताछ",
+        helper_btn_text: "सहायक",
+
+        mind_thesis: "प्रदर्शनी थीसिस // 01",
+        mind_headline: "कला की कोई सीमा नहीं।<br/>कल्पना असीम और अनंत है।",
+        mind_desc: "ठोस ब्रूटलिस्ट पत्थरों और भारहीन आधुनिक वेब सतहों का संतुलन। काले ज्वालामुखीय ऑब्सिडियन पर तरल पारे की पंखुड़ियों का सम्मोहक संगम।",
+        mind_specimen_tag: "[ नमूना: एटेलियर-013 और एटेलियर-014 ]",
+        mind_img1_badge: "नमूना 01 // धात्विक गुलाब",
+        mind_img1_fig: "चित्र 18 — लिक्विड क्रोम बॉटनिकल",
+        mind_img1_refl: "99.4% परावर्तन क्षमता",
+        mind_stat_medium: "माध्यम",
+        mind_stat_medium_val: "तरल सिमुलेशन और प्लेटिनम",
+        mind_stat_basis: "आधार",
+        mind_stat_basis_val: "ऑब्सिडियन बैसाल्ट",
+        mind_stat_index: "इंडेक्स",
+        mind_stat_inquiry: "सीधा संपर्क",
+        mind_stat_inquiry_val: "पूछताछ करें →",
+        mind_img2_badge: "नमूना 02 // क्रोम प्रवाह",
+        mind_img2_fig: "चित्र 16 — विस्कस टोरसन",
+        mind_card_tag: "पदार्थ विश्लेषण",
+        mind_card_title: "ऑब्सिडियन और क्रोम तरलता",
+        mind_card_desc: "प्राचीन ज्वालामुखीय कठोरता और आधुनिक तरल धातु का अद्वितीय समन्वय। गहरा काला पत्थर प्रकाश को पूर्ण रूप से अवशोषित करता है जबकि क्रोम तरंगें जड़ी हुई प्रतीत होती हैं।",
+        mind_metric_visc: "आयतन श्यानता:",
+        mind_metric_topo: "आधार स्थलाकृति:",
+        mind_quote: "“डिजाइन केवल उपयोगिता का अनुसरण नहीं करता; डिजिटल युग में रूप पदार्थ से पहले स्थापित होता है।”",
+        mind_quote_sub: "एटेलियर निर्देश 2025",
+
+        exp_tag: "शून्य-गुरुत्वाकर्षण फैलाव // 02",
+        exp_title: "जो आप महसूस करते हैं, उसे रचें।",
+        exp_desc: "गुरुत्वाकर्षण के अभाव में पदार्थ बंधनमुक्त हो जाता है। पारभासी फ्रॉस्टेड ग्लास, क्वार्ट्ज क्रिस्टल और परावर्तक क्रोम गोले वायुमंडलीय स्थिरता में तैरते हैं।",
+        exp_field_tag: "फील्ड प्रयोग संख्या 08",
+        exp_inertial_title: "जड़त्वीय संतुलन",
+        exp_inertial_desc: "निलंबित वस्तुएं पृथ्वी से बचने के लिए नहीं, अपनी स्वायत्तता की घोषणा के लिए तैरती हैं। क्वार्ट्ज सतहों में प्रकाश अपवर्तन 1.544 पर स्थिर है।",
+        exp_status_tag: "स्थानिक स्थिति: स्थिर निलंबन (जीरो-जी)",
+        exp_tele_refr: "अपवर्तनांक",
+        exp_tele_dyn: "कक्षीय गतिशीलता",
+        exp_tele_temp: "तापमान",
+        exp_tele_status: "टेलीमेट्री",
+        exp_study1_tag: "अध्ययन 01 // संरचनात्मक दरार",
+        exp_study1_title: "आंतरिक विखंडन",
+        exp_study1_desc: "सिनेमैटिक स्पॉटलाइट्स के तहत बहुआयामी कास्टिक प्रभाव का परीक्षण करने के लिए एक्रिलिक ब्लॉकों का विश्लेषण।",
+        exp_study2_tag: "अध्ययन 02 // गाढ़ा क्रोम",
+        exp_study2_title: "सतह तनाव",
+        exp_study2_desc: "शून्य निर्वात कक्ष में उच्च-शुद्धता पारे और क्वार्ट्ज पत्थर के संगम पर वक्रता की गणना।",
+        exp_study3_tag: "अध्ययन 03 // अंतरिक्ष निलंबन",
+        exp_study3_title: "मंच फैलाव",
+        exp_study3_desc: "पारंपरिक क्षैतिज तल को हटाकर 360-डिग्री निरंतर प्रदर्शनी स्थान का अन्वेषण।",
+
+        creations_tag: "एटेलियर कैटलॉग // 03",
+        creations_title: "चयनित कृतियाँ / संग्रह।",
+        creations_nda: "<strong class=\"text-primary font-medium\">ग्राहक गोपनीयता नीति:</strong> व्यावसायिक डिजिटल वातावरण और एंटरप्राइज सिस्टम सख्त एनडीए प्रोटोकॉल के तहत निर्मित किए जाते हैं। कोड और लाइव परीक्षण केवल प्रमाणित संरक्षकों के लिए उपलब्ध कराए जाते हैं।",
+        proj1_badge: "परियोजना 01 // व्यावसायिक परिनियोजन",
+        proj1_title: "हौट परफ्यूमेरी मोनोलिथ",
+        proj1_desc: "रीयल-टाइम वेबजीएल ग्लास शेडर्स, प्रकाश कास्टिक और तीव्र कैटलॉग खोज प्रणाली से सुसज्जित तीन-आयामी डिजिटल फ्लैगशिप।",
+        creations_key_btn: "एक्सेस कुंजी मांगें",
+        proj2_badge: "परियोजना 02 // इंजीनियरिंग कोर",
+        proj2_title: "जीरो-लेटेंसी स्क्रबर इंजन",
+        proj2_desc: "300-फ्रेम इमेज सीक्वेंस कंट्रोलर जो बिना किसी वीडियो रुकावट के 120Hz स्क्रॉल एनीमेशन प्रदान करता है।",
+        proj2_btn: "नमूना जांचें",
+        proj3_badge: "परियोजना 03 // Three.js स्पेशियल क्यूरेशन",
+        proj3_title: "नियोक्लासिकल स्पेशियल मैट्रिक्स",
+        proj3_desc: "भौतिकी-आधारित प्रकाश और इंटरैक्टिव ऑर्बिट कैमरा भौतिकी के साथ त्रि-आयामी गैलरी वास्तुकला।",
+        proj3_btn: "डेमो देखें",
+        lab_registry_title: "प्रायोगिक प्रोटोटाइप रजिस्ट्री",
+        lab1_name: "काइनेटिक सेरिफ / रिजिड बॉडी फिजिक्स",
+        lab2_name: "स्पेशियल बेज़ियर अनंत नेविगेशन मैट्रिक्स",
+        lab3_name: "प्रोसीजरल मोनोक्रोम डिस्पर्शन कास्टिक",
+
+        about_tag: "रचनात्मक दर्शन // 05",
+        about_title: "लविश के बारे में / दृष्टिकोण",
+        about_statement: "“डिजिटल भौतिकताओं का निर्माण जो अनदेखी होने से इनकार करती हैं। ब्रूटलिस्ट वास्तुकला की स्थिरता को तरल वेब इंटरैक्शन के साथ जोड़ना।”",
+        about_pillar1: "स्थायी वास्तुकला",
+        about_pillar2: "तरल गतिकी",
+        about_pillar3: "शून्य समझौता",
+
+        pricing_tag: "निवेश मैट्रिक्स // मूल्य",
+        pricing_title: "विशिष्ट एटेलियर अनुबंध।",
+        pricing_desc: "प्रमुख डिजाइनर लविश के साथ सीधा सहयोग। उन ब्रांड्स के लिए जो डिजिटल प्रतिष्ठा और स्थायी प्रभाव चाहते हैं।",
+        pricing_terms: "* ध्यान दें: मुफ्त बदलाव पूर्व-सहमति प्रोजेक्ट स्कोप तक सीमित हैं और इसमें पूरी तरह से नए फीचर्स शामिल नहीं हैं।",
+
+        tier1_badge: "पैकेज 01",
+        tier1_title: "स्टार्टर",
+        tier1_price: "₹4,999",
+        tier1_price_sub: "आवश्यक वेब आधार",
+        tier1_inc1: "व्यावसायिक वेबसाइट डिज़ाइन",
+        tier1_inc2: "मोबाइल उत्तरदायी लेआउट",
+        tier1_inc3: "आवश्यक वेबसाइट अनुभाग",
+        tier1_inc4: "मूलभूत कस्टमाइज़ेशन",
+        tier1_inc5: "हैंडओवर के बाद पहले 15 दिनों तक मुफ्त वेबसाइट बदलाव",
+        tier1_cta: "स्टार्टर पूछें →",
+
+        tier2_featured: "सर्वाधिक लोकप्रिय",
+        tier2_badge: "पैकेज 02",
+        tier2_title: "हमारा विशेष",
+        tier2_price: "₹9,999",
+        tier2_price_sub: "एटेलियर मानक अनुभव",
+        tier2_inc1: "प्रीमियम वेबसाइट डिज़ाइन",
+        tier2_inc2: "उन्नत दृश्य अनुभव",
+        tier2_inc3: "मोबाइल और डेस्कटॉप उत्तरदायी लेआउट",
+        tier2_inc4: "उन्नत इंटरैक्शन और एनिमेशन",
+        tier2_inc5: "अधिक कस्टमाइज़ेशन और विशिष्ट लेआउट",
+        tier2_inc6: "101% समर्पित रचनात्मक प्रयास",
+        tier2_inc7: "हैंडओवर के बाद पहले 31 दिनों तक मुफ्त वेबसाइट बदलाव",
+        tier2_cta: "हमारा विशेष बुक करें →",
+
+        tier3_badge: "पैकेज 03",
+        tier3_title: "प्रीमियम",
+        tier3_price: "₹14,999",
+        tier3_price_sub: "संपूर्ण विशिष्ट अनुभव",
+        tier3_inc1: "अत्यधिक कस्टमाइज़्ड वेबसाइट अनुभव",
+        tier3_inc2: "उन्नत इंटरैक्टिव डिज़ाइन और मोशन",
+        tier3_inc3: "प्रीमियम दृश्य कहानी और टाइपोग्राफी",
+        tier3_inc4: "सभी डिवाइस पर संपूर्ण रिस्पॉन्सिव अनुकूलन",
+        tier3_inc5: "101% समर्पित प्रयास",
+        tier3_inc6: "हैंडओवर के बाद 3 महीने तक मुफ्त बदलाव और पूर्ण तकनीकी सहायता",
+        tier3_cta: "प्रीमियम पूछें →",
+
+        contact_headline: "आइए कुछ असाधारण रचें।",
+        contact_manifesto: "आपके विचारों को प्रभावशाली और स्थायी डिजिटल अनुभवों में बदलना, बिना किसी समझौते के।",
+        contact_status_badge: "वर्तमान में विश्व भर में चुनिंदा परियोजनाओं के लिए उपलब्ध",
+        card1_label: "त्वरित संवाद",
+        card1_caption: "व्हाट्सएप सीधा संपर्क",
+        card1_desc: "प्रोजेक्ट कोटेशन, स्कोप विमर्श और त्वरित सहयोग के लिए सर्वोत्तम माध्यम।",
+        card1_btn: "लविश को व्हाट्सएप करें",
+        card2_label: "वॉइस लाइन",
+        card2_caption: "संपर्क नंबर",
+        card2_desc: "निर्धारित क्लाइंट परामर्श और तत्काल चर्चा के लिए उपलब्ध।",
+        card2_btn: "कॉल करें: +91 9709002000",
+        card3_label: "दृश्य डायरी",
+        card3_caption: "इंस्टाग्राम प्रोफ़ाइल",
+        card3_desc: "पर्दे के पीछे के रेंडर, ज्यामिति परीक्षण और स्टूडियो की निरंतर प्रक्रिया।",
+        card3_btn: "इंस्टाग्राम देखें",
+        footer_stamp: "लविश वास्तुशिल्प वेब एटेलियर • प्रमुख: लविश • सीधा संपर्क: +91 9709002000 • स्था. 2025",
+        footer_rights: "© 2025 लविश। निरंतर एटेलियर पोर्टफोलियो। सर्वाधिकार सुरक्षित।",
+        footer_phone: "फोन: +91 9709002000",
+        footer_wa: "व्हाट्सएप"
+      }
+    };
+
+    let currentLang = "en";
+
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      currentLang = lang;
+
+      const floatButtons = {
+        en: document.getElementById("float-lang-en"),
+        hinglish: document.getElementById("float-lang-hinglish"),
+        hi: document.getElementById("float-lang-hi")
+      };
+
+      Object.keys(floatButtons).forEach((k) => {
+        if (floatButtons[k]) {
+          floatButtons[k].className =
+            k === lang
+              ? "px-3 py-1.5 rounded-full font-medium transition-all duration-200 bg-primary text-on-primary shadow-sm"
+              : "px-3 py-1.5 rounded-full font-medium transition-all duration-200 text-on-surface-variant hover:text-primary";
+        }
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          if (translations[lang][key].includes("<") && translations[lang][key].includes(">")) {
+            el.innerHTML = translations[lang][key];
+          } else {
+            el.innerText = translations[lang][key];
+          }
+        }
+      });
+
+      document.body.classList.toggle("lang-font-hindi", lang === "hi");
+    }
+
+    function toggleHelper() {
+      const panel = document.getElementById("helper-panel");
+      if (panel) {
+        panel.classList.toggle("hidden");
+      }
+    }
+  </script>
+</body>
+</html>
